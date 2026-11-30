@@ -1,4 +1,4 @@
-# NemuKos (`nemukos1`)
+# NemuKos 
 
 Platform pencarian, pemesanan, dan penyewaan kamar kos khusus mahasiswa di sekitar **Universitas Bangka Belitung (UBB)** area **Balun Ijuk** dan **Pagarawan**. Dibangun menggunakan PHP (PDO) dan MySQL dengan fitur pemetaan spasial interaktif, perhitungan jarak otomatis ke kampus, sinkronisasi stok kamar real-time, serta sistem pembayaran rekening bersama (**NemuPay Rekber**).
 
