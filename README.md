@@ -6,9 +6,10 @@ Platform pencarian, pemesanan, dan penyewaan kamar kos khusus mahasiswa di sekit
 
 ## Prasyarat
 
-* **Laragon** (disarankan) dengan **PHP 8.0 atau lebih baru** (teruji pada PHP 8.3).
-* **MySQL 8.0 atau lebih baru** (teruji pada MySQL 8.4; mendukung tipe data spasial `POINT`, fungsi `ST_Distance_Sphere`, `ST_GeomFromText`, dan SQL `VIEW`).
-* Koneksi internet aktif saat membuka web di browser untuk memuat pustaka **Tailwind CSS (CDN)**, **Font Awesome**, **Leaflet.js**, **Cloudflare Turnstile**, serta layanan rute **OSRM**.
+- Apache 2.4.68
+- MySQL 8.4.3 atau lebih baru (mendukung SRID 4326 dan collation MySQL 8).
+- Mailpit 1.22.3
+- Pastikan Koneksi internet aktif saat membuka web di browser untuk memuat pustaka **Tailwind CSS (CDN)**, **Font Awesome**, **Leaflet.js**, **Cloudflare Turnstile**, serta layanan rute **OSRM**.
 
 ---
 
@@ -25,9 +26,7 @@ Sebelum menyiapkan database dan menjalankan proyek, pastikan lingkungan server l
 
 ## 2. Siapkan & Pasang Database (`db_nemukos1`)
 
-File struktur dan data awal database tersedia di dalam folder **[`Database`](https://github.com/fazifernaz/nemukos1/tree/main/Database)** pada repositori ini. Ikuti langkah-langkah berikut hingga database berhasil terpasang:
-
-1. Database final beserta data venue awal tersedia di **(https://github.com/fazifernaz/nemukos1/blob/main/Database/db_nemukos1%20(16).sql)** di repositori GitHub ini, lalu unduh file SQL (`db_nemukos1.sql`) ke komputer Anda.
+1. Download Database final beserta data venue awal tersedia di **(https://github.com/fazifernaz/nemukos1/blob/main/Database/db_nemukos1%20(16).sql)** di repositori GitHub ini, lalu unduh file SQL (`db_nemukos1.sql`) ke komputer Anda.
 2. Pada aplikasi **Laragon**, klik tombol **Database** (atau buka browser dan akses `http://localhost/phpmyadmin`).
 3. Masuk ke phpMyAdmin menggunakan kredensial bawaan Laragon:
    * **Username:** `root`
@@ -43,38 +42,27 @@ File struktur dan data awal database tersedia di dalam folder **[`Database`](htt
 
 > **Catatan:** Impor file `.sql` hanya dilakukan pada database yang baru dibuat agar data akun, properti kos, dan riwayat transaksi tidak tertimpa.
 
-### Skema Objek Database & Area Layanan
 
-| Objek Database | Jenis | Keterangan |
-| :--- | :--- | :--- |
-| `users` | Tabel | Menyimpan data akun pengguna dengan peran `student` (mahasiswa/pembeli) dan `seller` (mitra pemilik kos). |
-| `kos` | Tabel | Menyimpan data unit kos, harga bulanan, stok kamar (`total_rooms`, `available_rooms`), status validasi admin (`approval_status`), dan koordinat spasial (`POINT`). |
-| `campus_info` | Tabel | Menyimpan titik koordinat referensi kampus **Universitas Bangka Belitung (UBB)** sebagai acuan jarak. |
-| `bookings` | Tabel | Menyimpan transaksi sewa, durasi, tanggal mulai, status hunian (`Active`, `Disputed`, `Cancelled`, `Rejected`, `Terminated_Early`), dan status dana rekber (`Pending`, `Released`, `Refunded`). |
-| `payments` | Tabel | Menyimpan metode pembayaran (`QRIS`, `GoPay`, `DANA`, `ShopeePay`, `Transfer Bank / VA`), status pelunasan (`Paid`), dan kode kuitansi (`NMK-REC-...`). |
-| `reviews` | Tabel | Menyimpan ulasan dan rating penghuni untuk setiap properti kos. |
-| `view_kos_lengkap` | View | Menggabungkan properti kos yang telah disetujui (`Approved`), mengekstrak koordinat `lat`/`lng`, menghitung jarak ke UBB (`distance_km`), serta merangkum rating ulasan. |
-
----
 
 ## 3. Siapkan Folder Proyek & Jalankan Aplikasi
 
-Setelah database `db_nemukos1` siap, ikuti langkah berikut untuk memasang file kode aplikasi:
+Setelah database `db_nemukos1` siap, ikuti langkah berikut untuk memasang file kode/codingan aplikasi:
 
 1. Buka **File Explorer** di Windows dan arahkan ke direktori web root Laragon:
    ```text
    This PC > Windows (C:) > laragon > www
    ```
 2. Buat folder baru di dalam `C:\laragon\www\` dengan nama **`nemukos1`** (sehingga path lengkapnya menjadi `C:\laragon\www\nemukos1`).
-3. Kembali ke halaman utama repositori **[`fazifernaz/nemukos1`](https://github.com/fazifernaz/nemukos1)**, klik tombol hijau **`<> Code`** lalu pilih **Download ZIP** (atau unduh seluruh file dan folder yang ada di repositori).
-4. Ekstrak hasil unduhan tersebut, lalu **salin dan tempel (copy-paste) seluruh file dan folder ke dalam folder `C:\laragon\www\nemukos1` KECUALI folder `Database`**, meliputi:
+3. Kembali ke halaman utama repositori **[`fazifernaz/nemukos1`](https://github.com/fazifernaz/nemukos1)**, klik tombol hijau **`<> Code`** lalu klik logo **Download**, notes: download semua file (meliputi:
    * Folder `uploads/`
    * `index.php`, `detail.php`, `checkout.php`, `payment.php`, `receipt.php`
    * `dashboard.php`, `profile.php`
    * `dashboard_seller.php`, `profile_seller.php`, `add_kos.php`, `edit_kos.php`
-   * `login.php`, `register.php`, `logout.php`, `auth.js`, dan `koneksi.php`
-5. Pastikan konfigurasi di dalam `koneksi.php` sudah sesuai dengan pengaturan MySQL Laragon Anda (`host: localhost`, `dbname: db_nemukos1`, `user: root`, `pass: ''`).
-6. Buka browser Anda dan akses aplikasi melalui alamat:
+   * `login.php`, `register.php`, `logout.php`, `auth.js`, dan `koneksi.php`) kecuali folder database
+4. Teruntuk tutorial download folder uploads, silahkan klik folder uploads>klik add files via upload (tepatnya berada di bawah tulisan "nemukos1/uploads">klik "browse file" dipojok kanan atas dikit>klik code>pilih download zip
+5. Setelah selesai mendownload semua file dan folder codingan tadi pindahkan file dan folder codingan aplikasi nya ke `C:\laragon\www\nemukos1` KECUALI folder `Database`**,, notes: sebelum memindahkan folder "uploads" harap di unzip terlebih dahulu
+6. Kemudian lakukan start pada apk Laragon agar bisa mengakses web tersebut
+7. Buka browser Anda dan akses aplikasi melalui alamat:
    ```text
    http://localhost/nemukos1/
    ```
@@ -109,3 +97,10 @@ Setelah database `db_nemukos1` siap, ikuti langkah berikut untuk memasang file k
 
 ### 6. Otomatisasi Siklus Sewa & Stok Kamar (`koneksi.php`)
 * **Sinkronisasi Stok Kamar Otomatis:** Jumlah `available_rooms` berkurang otomatis saat pesanan dibuat dan kembali bertambah (`+1`) apabila pesanan dibatalkan, ditolak pemilik kos, diakhiri lebih awal, atau masa sewanya telah berakhir.
+
+### Akses login/masuk ke website/aplikasi
+Jikalau kamu tidak ingin melakukan registrasi/pembuatan akun agar bisa masuk ke web/apk, kamu bisa memakai akun yang telah disiapkan untuk bisa mengakses website/aplikasi
+| Role akun | Email | Password |
+| :--- | :--- | :--- |
+| Pembeli | fazifernaz@gmail.com | admin12 |
+| Penjual | hendra@gmail.com | hendra12 |
