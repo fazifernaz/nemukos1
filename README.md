@@ -27,7 +27,7 @@ Sebelum menyiapkan database dan menjalankan proyek, pastikan lingkungan server l
 
 File struktur dan data awal database tersedia di dalam folder **[`Database`](https://github.com/fazifernaz/nemukos1/tree/main/Database)** pada repositori ini. Ikuti langkah-langkah berikut hingga database berhasil terpasang:
 
-1. Buka folder **[`Database`](https://github.com/fazifernaz/nemukos1/tree/main/Database)** di repositori GitHub ini, lalu unduh file SQL (`db_nemukos1.sql`) ke komputer Anda.
+1. Database final beserta data venue awal tersedia di **(https://github.com/fazifernaz/nemukos1/blob/main/Database/db_nemukos1%20(16).sql)** di repositori GitHub ini, lalu unduh file SQL (`db_nemukos1.sql`) ke komputer Anda.
 2. Pada aplikasi **Laragon**, klik tombol **Database** (atau buka browser dan akses `http://localhost/phpmyadmin`).
 3. Masuk ke phpMyAdmin menggunakan kredensial bawaan Laragon:
    * **Username:** `root`
