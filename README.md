@@ -17,7 +17,7 @@ Platform pencarian, pemesanan, dan penyewaan kamar kos khusus mahasiswa di sekit
 Sebelum menyiapkan database dan menjalankan proyek, pastikan lingkungan server lokal sudah terpasang:
 
 1. Unduh **Laragon** versi terbaru (disarankan edisi *Full* agar sudah mencakup Apache, PHP, MySQL, dan phpMyAdmin) melalui situs resminya:  
-   👉 **[Download Laragon Official](https://laragon.org/download/)**
+   👉 **[Download Laragon Official](https://laragon.org/download)**
 2. Jalankan installer Laragon dan ikuti petunjuk instalasi hingga selesai (lokasi instalasi standar berada di `C:\laragon`).
 3. Buka aplikasi **Laragon**, lalu klik tombol **Start All** hingga layanan **Apache** dan **MySQL** berstatus aktif (*Running*).
 
