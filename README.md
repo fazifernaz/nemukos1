@@ -104,3 +104,5 @@ Jikalau kamu tidak ingin melakukan registrasi/pembuatan akun agar bisa masuk ke 
 | :--- | :--- | :--- |
 | Pembeli | fazifernaz@gmail.com | admin12 |
 | Penjual | hendra@gmail.com | hendra12 |
+
+Yap Selamat sekarang kamu bisa membuka dan mengakses website/aplikasi Marketplace Kos
