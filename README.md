@@ -1,8 +1,6 @@
 # NemuKos 
 
-Platform pencarian, pemesanan, dan penyewaan kamar kos khusus mahasiswa di sekitar **Universitas Bangka Belitung (UBB)** area **Balun Ijuk** dan **Pagarawan**. Dibangun menggunakan PHP (PDO) dan MySQL dengan fitur pemetaan spasial interaktif, perhitungan jarak otomatis ke kampus, sinkronisasi stok kamar real-time, serta sistem pembayaran rekening bersama (**NemuPay Rekber**).
-
----
+NemuKos adalah platform marketplace kos yang dirancang khusus untuk mahasiswa di sekitar kampus Universitas Bangka Belitung (UBB)—mencakup kawasan Balun Ijuk dan Pagarawan. Aplikasi berbasis web ini mempertemukan mahasiswa pencari hunian kos/tempat tinggal dengan mitra pemilik kos melalui informasi ketersediaan kamar real-time, pemetaan rute dan kalkulasi jarak otomatis ke gerbang kampus lalu dilengkapi dengan fitur filter (lokasi, rentang harga, jenis kos dan jarak kekampus) dan search  serta sistem pembayaran Rekening Bersama  yang mengamankan dana sewa hingga mahasiswa selesai melakukan check-in tanpa terkendala.---
 
 ## Prasyarat
 
@@ -71,32 +69,48 @@ Setelah database `db_nemukos1` siap, ikuti langkah berikut untuk memasang file k
 
 ## Fitur Utama Marketplace Kos (`NemuKos`)
 
-### 1. Autentikasi Peran Ganda & Keamanan (`login.php`, `register.php`, `auth.js`)
+### Fitur akun role pembeli/penyewa kos
+### 1. Autentikasi Peran Ganda & Keamanan login dan registrasi akun 
 * **Pemisahan Peran (`student` & `seller`):** Pengguna dapat masuk atau mendaftar sebagai **Pembeli Kos (Mahasiswa)** maupun **Pemilik Kos (Mitra)** dengan pengalihan halaman dashboard dan profil yang terpisah otomatis.
 * **Proteksi Anti-Spam:** Dilengkapi validasi token sisi klien (`secure_js_token`), *honeypot field*, serta widget **Cloudflare Turnstile** pada form masuk dan pendaftaran.
+**Enkripsi Password dengan enkripsi md5**.
 
-### 2. Eksplorasi Katalog & Pemetaan Spasial (`index.php`, `detail.php`)
-* **Pencarian & Penyaringan Real-Time:** Pencarian langsung nama kos serta filter berdasarkan kawasan (**Balun Ijuk** dan **Pagarawan**), rentang harga, jenis penghuni (**Putra**, **Putri**, **Campur**), jarak ke kampus UBB (`0–4 Km`), serta kelengkapan fasilitas (`AC`, `Wi-Fi`, `KM Dalam`, `Parkir`, `Kasur`, `Lemari`, `TV`, `Kompor`).
-* **Peta Interaktif & Rute Kampus UBB:** Menampilkan titik lokasi properti kos, titik referensi kampus UBB dari tabel `campus_info`, serta garis rute perjalanan otomatis menggunakan **Leaflet.js** dan **OSRM**.
-* **Detail Properti Lengkap:** Galeri foto utama dan pendukung, informasi ketersediaan kamar real-time, tata tertib kos, ulasan penghuni, serta kalkulasi tarif otomatis untuk durasi sewa `1`, `3`, `6`, hingga `12` bulan.
+### 2. Dilengkapi dengan fitur filter (lokasi, rentang harga, jenis kos dan jarak kekampus) dan fitur searching untuk memudahkan pengguna mencari hunian/tempat tinggal yang sesuai 
+### 3. **Detail Properti Lengkap:** Galeri foto utama dan pendukung,  tentang kos, informasi ketersediaan kamar real-time, tata tertib kos, ulasan penghuni terdahulu, fitur gmaps yang akurat berdasar pada titik detail kos dan rute nya ke kampus, serta kalkulasi tarif otomatis untuk durasi sewa `1`, `3`, `6`, hingga `12` bulan dan pengguna bisa melakukan kontak wa ke pemilik kos.
 
-### 3. Transaksi Sewa & Rekening Bersama NemuPay (`checkout.php`, `payment.php`, `receipt.php`)
+### 3. Transaksi Sewa & Rekening Bersama 
+**Tidak bisa melakukan transaksi jikalau belum login**
 * **Pembatasan Satu Hunian Aktif:** Sistem mencegah akun mahasiswa melakukan pemesanan ganda apabila masih memiliki status hunian aktif atau pesanan yang sedang berjalan.
 * **Simulasi Gateway Pembayaran (`NemuPay`):** Mendukung metode **QRIS**, **GoPay**, **DANA**, **ShopeePay**, serta **Transfer Bank / Virtual Account** dengan rincian biaya sewa ditambah biaya layanan admin `Rp 3.000`.
 * **Cetak Kuitansi Resmi:** Penerbitan kode referensi kuitansi otomatis (`NMK-REC-...`) setelah pembayaran lunas (`Paid`) yang dapat dicetak langsung melalui halaman `receipt.php`.
 
-### 4. Dashboard Mahasiswa / Penyewa (`dashboard.php`, `profile.php`)
+### 4. Dashboard Mahasiswa / Penyewa
 * **Konfirmasi Check-In & Pencairan Rekber:** Dana sewa ditahan aman di sistem rekber hingga mahasiswa menekan tombol konfirmasi sudah masuk kos (`Released`).
-* **Komplain & Sengketa (`Disputed`):** Fitur pelaporan kendala fasilitas atau ketidaksesuaian kamar disertai unggahan bukti kepada admin rekber.
+* **Komplain & Sengketa (`Disputed`):** Fitur pelaporan kendala atau komplain terhadap fasilitas atau ketidaksesuaian kamar disertai unggahan bukti kepada admin rekber.
 * **Akhiri Sewa Lebih Awal (`Terminated_Early`) & Pembatalan:** Mahasiswa dapat mengakhiri masa sewa sebelum durasi habis jika ingin pindah kos sehingga akun kembali terbuka untuk menyewa kos baru.
+ **Fitur Lihat Bukti bayar yang telah dilakukan/receipt**
+ **Mencatat status hunian kos dan status transaksi**
+ **Mencatat Riwayat transaksi terdahulu pengguna**
 
-### 5. Portal Mitra Pemilik Kos (`dashboard_seller.php`, `add_kos.php`, `edit_kos.php`, `profile_seller.php`)
-* **Auto-Detect Koordinat Google Maps:** Pemilik kos cukup menempelkan tautan Google Maps (termasuk tautan pendek `maps.app.goo.gl`) untuk mengekstrak titik `Latitude` dan `Longitude` secara otomatis, menghitung jarak Haversine ke kampus UBB, dan menyimpannya ke database sebagai tipe data spasial `POINT`.
-* **Manajemen Properti & Stok Cepat:** Unggah foto properti langsung ke folder `uploads/`, pembaruan sisa kamar kosong secara instan (*Quick Update*), pengaktifan/penonaktifan unit kos, serta pemantauan status validasi admin (`Approved` / `Pending`).
-* **Konfirmasi Pesanan & Laporan Penjualan:** Pemilik kos dapat menerima atau menolak pesanan masuk (yang otomatis melakukan *refund* dana rekber ke mahasiswa), memantau saldo tertahan vs saldo dicairkan, serta mengatur rekening bank atau E-Wallet pencairan.
+### **Profile pembeli/penyewa**
+* **Informasi data diri pengguna**
+* **riwayat transaksi lama**
+* **Pusat bantuan dengan menghubungi admin jikalau pengguna mengalami masalah atau kendala didalam website/aplikasi marketplace Kos**
 
-### 6. Otomatisasi Siklus Sewa & Stok Kamar (`koneksi.php`)
-* **Sinkronisasi Stok Kamar Otomatis:** Jumlah `available_rooms` berkurang otomatis saat pesanan dibuat dan kembali bertambah (`+1`) apabila pesanan dibatalkan, ditolak pemilik kos, diakhiri lebih awal, atau masa sewanya telah berakhir.
+### Fitur akun role penjual
+### 1. Portal Mitra Pemilik Kos 
+* **Memanage properti kos:**
+* **1). Fitur pengeditan Kos yang telah terdaftar, contoh: bisa melakukan penggantian nama kos, mengatur ulang sisa kamar kosong, mengganti gambar kos, serta merubah harga kos dll**
+* **2). Fitur Penambahan/pendaftaran kos, penjual bisa melakukan pendaftaran kos lalu mengisi formulir pendafataran dg benar agar pendaftaran nya diterima, Notes: penjual cukup menambahkan link gmaps untuk mengisi titik lokasi kosnya, sistem otomatis mencatat titik koordinat dari link gmaps secara akurat lalu dilengkapi dengan perhitungan jarak otomatis nya ke kampus**
+
+* **Mencatat Total kos yang didaftarkan, ketersediaan kamar kosong, status pesanan yang menunggu dan mencatat total dana yang ditahan dan cair secara real time dan update**
+* **Penjual bisa melihat daftar pesanan yang masuk (melihat bukti bayar, id transaksi, kos yang disewa, melakukan kontak ke penyewa, status transaksi) lalu mengelola pesanan tersebut dan mengkonfirmasi apakah transaksi tersebut ingin diterima dan ditolak
+
+### 2. Profile Mitra Pemilik Kos 
+* **Mengatur data diri dan tempat/lokasi pencairan dari transaksi sewa kos miliknya yang berhasil**
+* **melihat dan mengatur properti kos**
+* **Mencatat laporan penjualan dari transaksi yang masuk dan berhasil**
+* **Melakukan kontak dengan admin jikalau terjadi masalah didalam website/aplikasi Marketplace kos**
 
 ### Akses login/masuk ke website/aplikasi
 Jikalau kamu tidak ingin melakukan registrasi/pembuatan akun agar bisa masuk ke web/apk, kamu bisa memakai akun yang telah disiapkan untuk bisa mengakses website/aplikasi
