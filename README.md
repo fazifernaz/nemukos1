@@ -50,8 +50,8 @@ Setelah database `db_nemukos1` siap, ikuti langkah berikut untuk memasang file k
    ```text
    This PC > Windows (C:) > laragon > www
    ```
-2. Buat folder baru di dalam `C:\laragon\www\` dengan nama **`nemukos1`** (sehingga path lengkapnya menjadi `C:\laragon\www\nemukos1`).
-3. Kembali ke halaman utama repositori **[`fazifernaz/nemukos1`](https://github.com/fazifernaz/nemukos1)**, klik tombol hijau **`<> Code`** lalu klik logo **Download**, notes: download semua file (meliputi:
+2. Buat folder baru di dalam `C:\laragon\www\` dengan nama **`nemukos1`** (sehingga path lengkapnya menjadi `This PC > Windows C:\laragon\www\nemukos1`).
+3. Kembali ke halaman utama repositori **[`fazifernaz/nemukos1`](https://github.com/fazifernaz/nemukos1)**, klik tombol hijau **`<> Code`** lalu klik logo **Download**, notes: download semua file meliputi:
    * **[Folder Uploads](https://github.com/fazifernaz/nemukos1/tree/41a9d206be24dcc6f82ab0eb2f043dd8a0245a76)**,
    * **[index.php](https://github.com/fazifernaz/nemukos1/blob/main/index.php)**,**[detail.php](https://github.com/fazifernaz/nemukos1/blob/main/detail.php)**, **[checkout.php](https://github.com/fazifernaz/nemukos1/blob/main/checkout.php)**, **[payment.php](https://github.com/fazifernaz/nemukos1/blob/main/payment.php)**, **[receipt.php](https://github.com/fazifernaz/nemukos1/blob/main/receipt.php)**
    * **[dashboard.php](https://github.com/fazifernaz/nemukos1/blob/main/dashboard.php)**, **[profile.php](https://github.com/fazifernaz/nemukos1/blob/main/profile.php)**
