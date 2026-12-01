@@ -53,7 +53,7 @@ Setelah database `db_nemukos1` siap, ikuti langkah berikut untuk memasang file k
 2. Buat folder baru di dalam `C:\laragon\www\` dengan nama **`nemukos1`** (sehingga path lengkapnya menjadi `C:\laragon\www\nemukos1`).
 3. Kembali ke halaman utama repositori **[`fazifernaz/nemukos1`](https://github.com/fazifernaz/nemukos1)**, klik tombol hijau **`<> Code`** lalu klik logo **Download**, notes: download semua file (meliputi:
    * Folder `uploads/`
-   * `index.php`, `detail.php`, `checkout.php`, `payment.php`, `receipt.php`
+   * `[index.php] (https://github.com/fazifernaz/nemukos1/blob/main/index.php)`, `detail.php`, `checkout.php`, `payment.php`, `receipt.php`
    * `dashboard.php`, `profile.php`
    * `dashboard_seller.php`, `profile_seller.php`, `add_kos.php`, `edit_kos.php`
    * `login.php`, `register.php`, `logout.php`, `auth.js`, dan `koneksi.php`) kecuali folder database
