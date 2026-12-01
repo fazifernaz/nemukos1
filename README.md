@@ -52,12 +52,12 @@ Setelah database `db_nemukos1` siap, ikuti langkah berikut untuk memasang file k
    ```
 2. Buat folder baru di dalam `C:\laragon\www\` dengan nama **`nemukos1`** (sehingga path lengkapnya menjadi `C:\laragon\www\nemukos1`).
 3. Kembali ke halaman utama repositori **[`fazifernaz/nemukos1`](https://github.com/fazifernaz/nemukos1)**, klik tombol hijau **`<> Code`** lalu klik logo **Download**, notes: download semua file (meliputi:
-   * Folder `uploads/`
-   * **[index.php](https://github.com/fazifernaz/nemukos1/blob/main/index.php)**, `detail.php`, `checkout.php`, `payment.php`, `receipt.php`
-   * `dashboard.php`, `profile.php`
-   * `dashboard_seller.php`, `profile_seller.php`, `add_kos.php`, `edit_kos.php`
-   * `login.php`, `register.php`, `logout.php`, `auth.js`, dan `koneksi.php`) kecuali folder database
-4. Teruntuk tutorial download folder uploads, silahkan klik folder uploads>klik add files via upload (tepatnya berada di bawah tulisan "nemukos1/uploads">klik "browse file" dipojok kanan atas dikit>klik code>pilih download zip
+   * **[Folder Uploads](https://github.com/fazifernaz/nemukos1/tree/41a9d206be24dcc6f82ab0eb2f043dd8a0245a76)**,
+   * **[index.php](https://github.com/fazifernaz/nemukos1/blob/main/index.php)**,**[detail.php](https://github.com/fazifernaz/nemukos1/blob/main/detail.php)**, **[checkout.php](https://github.com/fazifernaz/nemukos1/blob/main/checkout.php)**, **[payment.php](https://github.com/fazifernaz/nemukos1/blob/main/payment.php)**, **[receipt.php](https://github.com/fazifernaz/nemukos1/blob/main/receipt.php)**
+   * **[dashboard.php](https://github.com/fazifernaz/nemukos1/blob/main/dashboard.php)**, **[profile.php](https://github.com/fazifernaz/nemukos1/blob/main/profile.php)**
+   * **[dashboard_seller.php](https://github.com/fazifernaz/nemukos1/blob/main/dashboard_seller.php)**, **[profile_seller.php](https://github.com/fazifernaz/nemukos1/blob/main/profile_seller.php)**, **[add_kos.php](https://github.com/fazifernaz/nemukos1/blob/main/add_kos.php)**, **[edit_kos.php](https://github.com/fazifernaz/nemukos1/blob/main/edit_kos.php)**
+   * **[login.php](https://github.com/fazifernaz/nemukos1/blob/main/login.php)**, **[register.php](https://github.com/fazifernaz/nemukos1/blob/main/register.php)**, **[logout.php](https://github.com/fazifernaz/nemukos1/blob/main/logout.php)**, **[auth.js](https://github.com/fazifernaz/nemukos1/blob/main/auth.js)**, dan **[koneksi.php](https://github.com/fazifernaz/nemukos1/blob/main/koneksi.php)**) kecuali folder database
+4. Teruntuk tutorial download folder uploads, silahkan klik code>pilih download zip
 5. Setelah selesai mendownload semua file dan folder codingan tadi pindahkan file dan folder codingan aplikasi nya ke `C:\laragon\www\nemukos1` KECUALI folder `Database`**,, notes: sebelum memindahkan folder "uploads" harap di unzip terlebih dahulu
 6. Kemudian lakukan start pada apk Laragon agar bisa mengakses web tersebut
 7. Buka browser Anda dan akses aplikasi melalui alamat:
