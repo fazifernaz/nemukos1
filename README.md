@@ -116,7 +116,7 @@ Setelah database `db_nemukos1` siap, ikuti langkah berikut untuk memasang file k
 Jikalau kamu tidak ingin melakukan registrasi/pembuatan akun agar bisa masuk ke web/apk, kamu bisa memakai akun yang telah disiapkan untuk bisa mengakses website/aplikasi
 | Role akun | Email | Password |
 | :--- | :--- | :--- |
-| Pembeli | fazifernaz@gmail.com | admin12 |
+| Pembeli | faziferna@gmail.com | admin12 |
 | Penjual | hendra@gmail.com | hendra12 |
 
 Yap Selamat sekarang kamu bisa membuka dan mengakses website/aplikasi Marketplace Kos
